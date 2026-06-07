@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PflegeDeutsch B2 Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        success: '#00B42A',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        neutral: '#1D2129',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-neutral min-h-screen">
+    <div class="container mx-auto px-4 py-6 max-w-4xl">
+        <!-- Header -->
+        <header class="mb-8 text-center">
+            <h1 class="text-[clamp(1.8rem,4vw,2.8rem)] font-bold text-primary mb-2">📚 PFLEGE DEUTSCH B2 PRO</h1>
+            <p class="text-gray-600">German Language Mastery for Nursing • B2 Level</p>
+            <p class="text-sm text-gray-500">250+ Vocab Items • 5 Games with Timer • Learning Mode • Progress Tracker</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="app-content" class="bg-white rounded-2xl shadow-lg p-6 mb-6 min-h-[60vh]">
+            <div id="content-container" class="space-y-6">
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="text-center py-8">
+                    <div class="text-5xl mb-4">🩺</div>
+                    <h2 class="text-2xl font-semibold mb-4">Willkommen!</h2>
+                    <p class="text-gray-600 mb-8 max-w-lg mx-auto">Lernen und üben Sie Deutsch speziell für den Pflegeberuf auf B2-Niveau. Perfekt für Prüfungsvorbereitung, Arbeit und tägliche Übung.</p>
+                    <button onclick="showMainMenu()" class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-medium transition-all transform hover:scale-[1.02] shadow-md">
+                        🚀 Hauptmenü öffnen
+                    </button>
+                </div>
+
+                <!-- Main Menu -->
+                <div id="main-menu" class="hidden">
+                    <h2 class="text-xl font-bold text-center mb-6 text-primary">🏠 HAUPTMENÜ</h2>
+                    
+                    <div class="grid gap-4 mb-8">
+                        <h3 class="font-semibold text-lg text-gray-700">🎮 SPIELE MIT ZEITMESSUNG</h3>
+                        <button onclick="startGame(1)" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">1. Vokabel Quiz</span>
+                            <span class="text-sm text-gray-500 ml-2">(20 Fragen • 15 Sek/Frage)</span>
+                        </button>
+                        <button onclick="startGame(2)" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">2. Satzbau Spiel</span>
+                            <span class="text-sm text-gray-500 ml-2">(10 Fragen • 20 Sek/Frage)</span>
+                        </button>
+                        <button onclick="startGame(3)" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">3. Fehlendes Wort</span>
+                            <span class="text-sm text-gray-500 ml-2">(15 Fragen • 12 Sek/Frage)</span>
+                        </button>
+                        <button onclick="startGame(4)" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">4. Übersetzungsrennen</span>
+                            <span class="text-sm text-gray-500 ml-2">(25 Fragen • 10 Sek/Frage)</span>
+                        </button>
+                        <button onclick="startGame(5)" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">5. Wort Zerwürfelung</span>
+                            <span class="text-sm text-gray-500 ml-2">(12 Fragen • 15 Sek/Frage)</span>
+                        </button>
+                    </div>
+
+                    <div class="grid gap-4 mb-8">
+                        <h3 class="font-semibold text-lg text-gray-700">📚 LERNEN</h3>
+                        <button onclick="openLearningMode()" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">6. Vokabeln durchgehen</span>
+                        </button>
+                        <button onclick="openDictionary()" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">7. Wörterbuch & Suche</span>
+                        </button>
+                    </div>
+
+                    <div class="grid gap-4 mb-8">
+                        <h3 class="font-semibold text-lg text-gray-700">📊 SONSTIGES</h3>
+                        <button onclick="showProgress()" class="p-4 border border-gray-200 rounded-lg hover:border-primary hover:shadow-md transition-all text-left">
+                            <span class="font-medium">8. Fortschritt anzeigen</span>
+                        </button>
+                        <button onclick="exitApp()" class="p-4 border border-gray-200 rounded-lg hover:border-danger hover:shadow-md transition-all text-left text-danger">
+                            <span class="font-medium">0. Beenden</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game / Content Container -->
+                <div id="game-container" class="hidden space-y-5">
+                    <div id="game-header" class="flex justify-between items-center border-b pb-3">
+                        <h3 id="game-title" class="text-xl font-bold text-primary"></h3>
+                        <div id="timer-display" class="text-lg font-mono font-semibold text-warning hidden">⏳ <span id="time-left">0</span> Sek</div>
+                    </div>
+                    
+                    <div id="game-question" class="text-lg font-medium py-4 min-h-[80px]"></div>
+                    
+                    <div id="game-options" class="space-y-3 mb-5"></div>
+                    
+                    <div id="game-input-area" class="mb-5"></div>
+                    
+                    <div id="game-feedback" class="py-3 font-medium"></div>
+                    
+                    <div class="flex justify-between items-center">
+                        <button onclick="backToMenu()" class="text-gray-600 hover:text-primary">
+                            ← Zurück zum Menü
+                        </button>
+                        <button id="next-btn" onclick="nextQuestion()" class="bg-primary text-white px-5 py-2 rounded-lg hidden">
+                            Nächste Frage →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Learning Mode -->
+                <div id="learning-container" class="hidden space-y-5">
+                    <h3 class="text-xl font-bold text-primary border-b pb-3">📖 VOKABEL LERNMODUS</h3>
+                    
+                    <div class="grid gap-3 mb-6">
+                        <button onclick="showVocabLevel(1)" class="p-3 border rounded-lg hover:bg-gray-50">Level 1: Verbs</button>
+                        <button onclick="showVocabLevel(2)" class="p-3 border rounded-lg hover:bg-gray-50">Level 2: Nouns</button>
+                        <button onclick="showVocabLevel(3)" class="p-3 border rounded-lg hover:bg-gray-50">Level 3: Verbs + Prepositions</button>
+                        <button onclick="showVocabLevel(4)" class="p-3 border rounded-lg hover:bg-gray-50">Level 4: Adjectives</button>
+                        <button onclick="showSentences()" class="p-3 border rounded-lg hover:bg-gray-50">B2 Pflege Sätze</button>
+                        <button onclick="backToMenu()" class="text-gray-600 hover:text-primary mt-2">← Zurück zum Menü</button>
+                    </div>
+                    
+                    <div id="vocab-display" class="max-h-[50vh] overflow-y-auto scrollbar-hide border rounded-lg p-4 bg-gray-50"></div>
+                </div>
+
+                <!-- Dictionary -->
+                <div id="dictionary-container" class="hidden space-y-5">
+                    <h3 class="text-xl font-bold text-primary border-b pb-3">📖 PFLEGE WÖRTERBUCH</h3>
+                    
+                    <div class="mb-5">
+                        <input type="text" id="search-input" placeholder="Geben Sie ein Wort ein..." 
+                               class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none">
+                        <button onclick="searchWord()" class="mt-2 bg-primary text-white px-4 py-2 rounded-lg">Suchen</button>
+                        <button onclick="backToMenu()" class="mt-2 ml-2 text-gray-600 hover:text-primary">Zurück</button>
+                    </div>
+                    
+                    <div id="search-results" class="max-h-[50vh] overflow-y-auto scrollbar-hide border rounded-lg p-4 bg-gray-50"></div>
+                </div>
+
+                <!-- Progress -->
+                <div id="progress-container" class="hidden space-y-5">
+                    <h3 class="text-xl font-bold text-primary border-b pb-3">📊 IHR FORTSCHRITT</h3>
+                    
+                    <div class="space-y-3">
+                        <p><strong>📅 Letzte Aktivität:</strong> <span id="last-activity"></span></p>
+                        
+                        <h4 class="font-semibold mt-4">📈 Spiel Ergebnisse:</h4>
+                        <ul id="scores-list" class="list-disc pl-6 space-y-1"></ul>
+                        
+                        <p class="mt-4 text-success font-medium">🎯 Nächstes Ziel: 80% in allen Spielen erreichen!</p>
+                        
+                        <button onclick="backToMenu()" class="mt-4 text-gray-600 hover:text-primary">← Zurück zum Menü</button>
+                    </div>
+                </div>
+
+                <!-- Exit Screen -->
+                <div id="exit-screen" class="hidden text-center py-8">
+                    <h2 class="text-2xl font-semibold mb-4">👋 Auf Wiedersehen!</h2>
+                    <p class="mb-2">Vielen Dank für die Nutzung von PflegeDeutsch B2 Pro!</p>
+                    <p class="font-medium text-primary mb-6">AMBURG STUDENTS<br>🐕 German shepherd</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm">
+            <p>© 2026 PflegeDeutsch B2 Pro • German for Nursing B2 Level</p>
+        </footer>
+    </div>
+
+    <!-- Script -->
+    <script>
+        // ==================================================
+        // 📚 FULL VOCABULARY DATABASE (250+ ITEMS)
+        // ==================================================
+        const level1_verbs = [
+            ["begleiten", "to accompany (patient to bathroom/examination)"],
+            ["messen", "to measure (temperature, pulse, blood pressure)"],
+            ["stellen", "to prepare / dispense (medication, pills)"],
+            ["dokumentieren", "to document / record (findings, care measures)"],
+            ["spritzen", "to inject / administer injection (medication, vaccine)"],
+            ["waschen", "to wash / bathe (patient, body parts)"],
+            ["eincremen", "to apply lotion / cream / ointment (skin care)"],
+            ["geben", "to give / hand over (medicine, food, fluids)"],
+            ["erklären", "to explain / inform (procedure, care plan)"],
+            ["helfen", "to help / assist (with movement, hygiene, eating)"],
+            ["holen", "to fetch / get (supplies, doctor, equipment)"],
+            ["nehmen", "to take / consume (medication, food, samples)"],
+            ["bringen", "to bring / deliver (food, water, documents)"],
+            ["lagern", "to position / place (patient in bed, posture)"],
+            ["rufen", "to call / summon (doctor, nurse, emergency)"],
+            ["mobilisieren", "to mobilize / encourage movement (patient exercise)"],
+            ["klingeln", "to ring / sound (bell, alarm, call button)"],
+            ["kontrollieren", "to check / monitor / inspect (vitals, wound, condition)"],
+            ["drehen", "to turn / rotate (patient, body position)"],
+            ["beobachten", "to observe / watch (symptoms, behavior, changes)"],
+            ["heben", "to lift / raise (patient, legs, upper body)"],
+            ["untersuchen", "to examine / check (patient, wound, health status)"],
+            ["setzen", "to sit / place (patient on chair, edge of bed)"],
+            ["heranreichen", "to administer / apply (medicine, oxygen, drops)"],
+            ["legen", "to lay down / position flat (patient, body part)"],
+            ["wechseln", "to change / replace (dressing, clothes, bedding)"],
+            ["wiegen", "to weigh (patient, food, medication dose)"],
+            ["anziehen", "to dress / put on clothes (patient)"],
+            ["entleeren", "to empty / drain (bag, catheter, container)"],
+            ["ausziehen", "to undress / take off clothes (patient)"],
+            ["desinfizieren", "to disinfect / sterilize (hands, tools, skin)"],
+            ["richten", "to prepare / arrange (bed, room, care items)"],
+            ["reinigen", "to clean / wash thoroughly (wound, equipment, skin)"],
+            ["entfernen", "to remove / take out (stitches, tube, dressing)"],
+            ["essen", "to eat / take food"],
+            ["anlegen", "to apply / put on (bandage, compression stocking)"],
+            ["abnehmen", "to take off / remove / draw (blood sample)"],
+            ["schlafen", "to sleep / rest"],
+            ["spülen", "to rinse / flush / wash out (wound, mouth, tube)"],
+            ["beruhigen", "to calm / soothe (agitated patient, pain)"],
+            ["verbinden", "to bandage / dress / cover (wound, injury)"],
+            ["stützen", "to support / hold up (body, arm, back)"],
+            ["auftragen", "to apply / spread (cream, gel, lotion)"],
+            ["absaugen", "to suction / remove fluid (mucus, secretion)"],
+            ["betreuen", "to care for / look after / supervise (patient)"],
+            ["lüften", "to ventilate / air out (room, space)"],
+            ["beraten", "to advise / counsel / guide (patient, family)"],
+            ["beziehen", "to make / change (bed sheets, covers)"],
+            ["entlassen", "to discharge / release (patient from hospital)"],
+            ["schieben", "to push / move (bed, wheelchair, stretcher)"],
+            ["aufnehmen", "to admit / take in (patient, food, fluid)"],
+            ["fahren", "to transport / drive / move (patient, bed)"],
+            ["verpflegen", "to provide care / nourish / supply needs"],
+            ["mitteilen", "to communicate / inform / tell (result, news)"],
+            ["transportieren", "to transport / move (patient, equipment)"],
+            ["notieren", "to note down / write / record (data, findings)"],
+            ["übergeben", "to hand over / pass on (information, care)"],
+            ["überprüfen", "to verify / check / confirm (data, medication)"],
+            ["empfangen", "to receive / welcome (patient, visitor)"],
+            ["informieren", "to inform / update / notify (doctor, family)"],
+            ["anordnen", "to order / prescribe / arrange (doctor instruction)"],
+            ["fragen", "to ask / enquire about (symptoms, needs)"],
+            ["antworten", "to answer / reply / respond"],
+            ["fortsetzen", "to continue / carry on (treatment, care)"],
+            ["erhöhen", "to increase / raise (dose, fluid intake)"],
+            ["öffnen", "to open / uncover / access (package, wound)"],
+            ["reduzieren", "to reduce / lower / decrease (dose, pain)"],
+            ["schließen", "to close / cover / seal (wound, container)"],
+            ["lindern", "to relieve / ease / alleviate (pain, discomfort)"],
+            ["husten", "to cough / clear throat"],
+            ["heilen", "to heal / recover / cure"],
+            ["verabreichen", "to administer / give (treatment, medicine)"],
+            ["schwitzen", "to sweat / perspire"],
+            ["zustimmen", "to agree / consent / approve"],
+            ["bluten", "to bleed / discharge blood"],
+            ["ablehnen", "to refuse / decline / reject"],
+            ["frieren", "to feel cold / shiver"],
+            ["spüren", "to feel / sense / perceive (pain, touch)"],
+            ["stürzen", "to fall / stumble / collapse"],
+            ["ertragen", "to endure / bear / tolerate (pain, treatment)"],
+            ["aufstehen", "to stand up / get out of bed"],
+            ["schonen", "to protect / rest / avoid strain"],
+            ["wehtun", "to hurt / be painful / ache"],
+            ["abtrocknen", "to dry / wipe dry (patient, skin)"],
+            ["pflegen", "to care for / nurse / maintain"],
+            ["versprechen", "to promise / assure / guarantee"]
+        ];
+
+        const level2_nouns = [
+            ["der Befund", "finding / medical result / observation"],
+            ["der Schmerz", "pain / ache / discomfort"],
+            ["die Dokumentation", "documentation / records / files"],
+            ["der Zustand", "condition / state / health status"],
+            ["die Untersuchung", "examination / check-up / assessment"],
+            ["die Pflege", "care / nursing / support"],
+            ["die Behandlung", "treatment / therapy / intervention"],
+            ["die Übergabe", "handover / shift report / transfer"],
+            ["die Therapie", "therapy / treatment plan"],
+            ["der Puls", "pulse / heart rate"],
+            ["die Diagnose", "diagnosis / medical conclusion"],
+            ["das Fieber", "fever / high temperature"],
+            ["die Aufnahme", "admission / intake / registration"],
+            ["die Atmung", "breathing / respiration / respiratory rate"],
+            ["die Temperatur", "temperature / body heat"],
+            ["die Krankheit", "illness / disease / medical condition"],
+            ["die Maßnahme", "measure / action / care step"],
+            ["die Gesundheit", "health / well-being"],
+            ["die Hilfe", "help / assistance / support"],
+            ["das Symptom", "symptom / sign / complaint"],
+            ["die Bewegung", "movement / mobility / activity"],
+            ["der Schwindel", "dizziness / vertigo / lightheadedness"],
+            ["der Schlaf", "sleep / rest / sleep pattern"],
+            ["der Appetit", "appetite / desire to eat"],
+            ["die Hygiene", "hygiene / cleanliness / sanitation"],
+            ["der Durst", "thirst / need for fluid"],
+            ["die Körperpflege", "personal hygiene / body care"],
+            ["das Gewicht", "weight / body mass"],
+            ["die Ernährung", "nutrition / diet / food intake"],
+            ["das Risiko", "risk / danger / hazard"],
+            ["der Urin", "urine / bladder output"],
+            ["die Heilung", "healing / recovery / cure"],
+            ["das Blut", "blood / blood fluid"],
+            ["die Beschwerde", "complaint / symptom / problem"],
+            ["die Übelkeit", "nausea / sickness / queasiness"],
+            ["der Notfall", "emergency / crisis / urgent case"],
+            ["die Schicht", "shift / work period / duty"],
+            ["die Überwachung", "monitoring / observation / supervision"],
+            ["die Visite", "ward round / doctor's visit"],
+            ["die Mobilisation", "mobilization / movement therapy"],
+            ["die Vorbereitung", "preparation / arrangement"],
+            ["die Kontrolle", "check / inspection / monitoring"],
+            ["die Anordnung", "order / instruction / prescription"],
+            ["die Begleitung", "accompaniment / support / escort"],
+            ["die Information", "information / data / news"],
+            ["die Prophylaxe", "prophylaxis / prevention / protection"],
+            ["der Bericht", "report / documentation / summary"],
+            ["die Angst", "fear / anxiety / worry"],
+            ["die Blutung", "bleeding / hemorrhage / discharge"],
+            ["die Unruhe", "restlessness / agitation / unease"],
+            ["die Schwellung", "swelling / inflammation / edema"],
+            ["das Vertrauen", "trust / confidence / security"],
+            ["die Entzündung", "inflammation / infection response"],
+            ["der Bedarf", "need / requirement / necessity"],
+            ["die Rötung", "redness / discoloration"],
+            ["die Menge", "amount / quantity / dose size"],
+            ["der Husten", "cough / coughing fit"],
+            ["die Dosierung", "dosage / dose / medication amount"],
+            ["die Atemnot", "shortness of breath / dyspnea"],
+            ["die Wirkung", "effect / action / result"],
+            ["das Erbrechen", "vomiting / throwing up"],
+            ["die Nebenwirkung", "side effect / adverse reaction"],
+            ["das Bewusstsein", "consciousness / awareness"],
+            ["die Allergie", "allergy / hypersensitivity"],
+            ["die Orientierung", "orientation / awareness of time/place"],
+            ["die Infektion", "infection / germ contamination"],
+            ["die Kommunikation", "communication / interaction"],
+            ["die Vorschrift", "regulation / rule / guideline"],
+            ["das Einverständnis", "consent / agreement / approval"],
+            ["die Isolation", "isolation / separation / quarantine"],
+            ["die Erlaubnis", "permission / authorization"],
+            ["die Qualität", "quality / standard / level of care"],
+            ["die Unterstützung", "support / help / assistance"],
+            ["die Regel", "rule / routine / standard"],
+            ["die Beobachtung", "observation / monitoring"],
+            ["die Ausnahme", "exception / special case"],
+            ["der Verlauf", "course / progress / development"],
+            ["die Gewohnheit", "habit / routine / usual behavior"],
+            ["die Veränderung", "change / alteration / development"],
+            ["die Einschränkung", "limitation / restriction / impairment"],
+            ["die Verbesserung", "improvement / recovery / progress"],
+            ["die Fähigkeit", "ability / skill / capacity"],
+            ["die Verschlechterung", "deterioration / worsening"],
+            ["das Bedürfnis", "need / desire / requirement"],
+            ["der Wert", "value / measurement result"],
+            ["die Entscheidung", "decision / choice / conclusion"]
+        ];
+
+        const level3_verbs_prep = [
+            ["teilnehmen an", "to participate in / take part in (ward round, training)"],
+            ["sich kümmern um", "to take care of / look after / manage (patient, task)"],
+            ["erkennen an", "to recognize / identify by (symptom, sign)"],
+            ["achten auf", "to pay attention to / watch for / monitor (symptoms, vitals)"],
+            ["warnen vor", "to warn about / caution against (risk, danger, side effect)"],
+            ["leiden an", "to suffer from / be ill with (illness, disease)"],
+            ["schützen vor", "to protect from / prevent (infection, injury, pressure sores)"],
+            ["leiden unter", "to suffer from / endure (pain, symptoms, condition)"],
+            ["sich gewöhnen an", "to get used to / adapt to (equipment, diet, routine)"],
+            ["fragen nach", "to ask about / enquire regarding (pain, needs, family)"],
+            ["hinweisen auf", "to point out / indicate / reference (rule, instruction)"],
+            ["bitten um", "to ask for / request / appeal for (help, permission, support)"],
+            ["abhängen von", "to depend on / be determined by (result, decision)"],
+            ["sprechen mit", "to speak with / talk to / communicate (patient, doctor)"],
+            ["sich konzentrieren auf", "to concentrate on / focus on (procedure, care)"],
+            ["sprechen über", "to speak about / discuss / talk regarding (diagnosis, care)"],
+            ["rechnen mit", "to expect / anticipate / count on (complication, improvement)"],
+            ["helfen bei", "to help with / assist in / support (hygiene, movement, eating)"],
+            ["überweisen an", "to refer to / transfer to / send to (specialist, department)"],
+            ["berichten über", "to report on / inform about / document (findings, status)"],
+            ["sich wenden an", "to turn to / contact / approach (doctor, supervisor)"],
+            ["klagen über", "to complain about / report (pain, discomfort, symptoms)"],
+            ["verzichten auf", "to abstain from / avoid / give up (alcohol, smoking)"],
+            ["sich beschweren über", "to complain about / express dissatisfaction"],
+            ["sich verlassen auf", "to rely on / trust / depend on (colleague, equipment)"],
+            ["warten auf", "to wait for / await / expect (doctor, result, transport)"],
+            ["zusammenarbeiten mit", "to work together / cooperate with (team, doctor)"],
+            ["informieren über", "to inform about / update / notify regarding"],
+            ["sich bedanken für", "to thank for / express gratitude for (help, care)"],
+            ["sich vorbereiten auf", "to prepare for / get ready for (treatment, discharge)"],
+            ["hoffen auf", "to hope for / expect / wish for (recovery, improvement)"],
+            ["anfangen mit", "to start / begin / commence (treatment, therapy)"],
+            ["sich freuen über", "to be happy about / pleased with / glad for"],
+            ["aufhören mit", "to stop / discontinue / end (medication, treatment)"],
+            ["sich freuen auf", "to look forward to / anticipate eagerly"],
+            ["sich erinnern an", "to remember / recall / keep in mind"],
+            ["denken an", "to think of / remember / consider"],
+            ["reagieren auf", "to react to / respond to / show effect"],
+            ["führen zu", "to lead to / result in / cause (improvement, complication)"],
+            ["sterben an", "to die of / pass away from (disease, condition)"],
+            ["gehören zu", "to belong to / be part of / be included in"],
+            ["sich erkundigen nach", "to enquire about / ask for information on"],
+            ["stechen in", "to prick / puncture / inject into (vein, skin)"],
+            ["erkranken an", "to fall ill with / develop (disease, infection)"],
+            ["zweifeln an", "to doubt / question / be unsure about"],
+            ["überzeugen von", "to convince / persuade / assure of"],
+            ["sich bemühen um", "to make effort / strive for / work hard on"],
+            ["sich anpassen an", "to adapt to / adjust to / become used to"],
+            ["diskutieren über", "to discuss / debate / talk about"],
+            ["sich interessieren für", "to be interested in / care about"],
+            ["sich wundern über", "to wonder about / be surprised by"],
+            ["bestehen aus", "to consist of / be made up of / contain"],
+            ["entscheiden über", "to decide on / choose / determine"],
+            ["glauben an", "to believe in / trust / have faith in"],
+            ["sich fürchten vor", "to be afraid of / fear / worry about"],
+            ["anrufen bei", "to call / phone / contact"],
+            ["ausgehen von", "to assume / suppose / start from"],
+            ["beitragen zu", "to contribute to / help with / add to"],
+            ["einladen zu", "to invite / ask to attend"],
+            ["sich einigen auf", "to agree on / reach consensus on"],
+            ["sich entschuldigen für", "to apologize for / express regret for"]
+        ];
+
+        const level4_adjectives = [
+            ["stabil / instabil", "stable / unstable / fluctuating"],
+            ["entzündet", "inflamed / red / swollen / infected"],
+            ["akut", "acute / sudden / severe / short-term"],
+            ["chronisch", "chronic / long-term / persistent"],
+            ["infiziert", "infected / contaminated / germ-carrying"],
+            ["eitrig", "purulent / filled with pus / infected"],
+            ["schmerzfrei", "pain-free / comfortable / no discomfort"],
+            ["intakt", "intact / uninjured / whole / functioning"],
+            ["ansprechbar", "responsive / alert / able to communicate"],
+            ["offen / geschlossen", "open / closed / sealed / uncovered"],
+            ["bewusstlos", "unconscious / not alert / unaware"],
+            ["orientiert / desorientiert", "oriented / disoriented / confused"],
+            ["hygienisch", "hygienic / clean / sterile / safe"],
+            ["wach", "awake / alert / conscious"],
+            ["nüchtern", "fasting / sober / empty stomach"],
+            ["müde", "tired / fatigued / exhausted / sleepy"],
+            ["satt / hungrig", "full / hungry / satisfied appetite"],
+            ["kräftig / schwach", "strong / weak / vigorous / frail"],
+            ["durstig", "thirsty / needing fluid"],
+            ["selbstständig", "independent / able to care for self"],
+            ["übel", "nauseous / sick / queasy / unwell"],
+            ["pflegebedürftig", "in need of care / dependent / requiring support"],
+            ["schwindelig", "dizzy / lightheaded / vertiginous"],
+            ["mobil / immobil", "mobile / immobile / able to move / bedridden"],
+            ["kontinent / inkontinent", "continent / incontinent / bladder/bowel control"],
+            ["bettlägerig", "bedridden / confined to bed / unable to move"],
+            ["fieberhaft", "feverish / having high temperature"],
+            ["normal / abnormal", "normal / abnormal / typical / unusual"],
+            ["schnell / langsam", "fast / slow / rapid / gradual"],
+            ["blass", "pale / colorless / faint"],
+            ["ruhig / unruhig", "calm / restless / agitated / peaceful"],
+            ["ängstlich", "anxious / fearful / worried / nervous"],
+            ["trocken / nass", "dry / wet / moist / damp"],
+            ["kooperativ / unkooperativ", "cooperative / uncooperative / willing / resistant"],
+            ["feucht", "moist / damp / slightly wet"],
+            ["verwirrt", "confused / disoriented / unclear"],
+            ["unauffällig / auffällig", "unremarkable / noticeable / normal / abnormal"],
+            ["entspannt / angespannt", "relaxed / tense / stressed / calm"],
+            ["aggressiv", "aggressive / hostile / combative"],
+            ["lokal", "local / limited to one area / not widespread"],
+            ["depressiv", "depressed / low mood / sad"],
+            ["systemisch / unsystematisch", "systemic / affecting whole body"],
+            ["froh / traurig", "happy / sad / content / unhappy"],
+            ["notwendig", "necessary / required / essential / important"],
+            ["wütend", "angry / irritated / upset"],
+            ["förderlich", "beneficial / helpful / supportive / good for recovery"],
+            ["geduldig / ungeduldig", "patient / impatient / calm / restless"],
+            ["dringend", "urgent / immediate / pressing / important"],
+            ["dankbar / undankbar", "grateful / ungrateful / thankful"],
+            ["lebensbedrohlich", "life-threatening / dangerous / critical"],
+            ["freundlich / unfreundlich", "friendly / unfriendly / kind / rude"],
+            ["ansteckend", "contagious / infectious / spreading"],
+            ["anstrengend", "exhausting / strenuous / tiring / demanding"],
+            ["allergisch", "allergic / sensitive / reacting to substance"],
+            ["erleichtert", "relieved / comforted / less anxious"],
+            ["wirksam / unwirksam", "effective / ineffective / working / not working"],
+            ["apathisch", "apathetic / unresponsive / no interest"],
+            ["verträglich", "tolerable / compatible / well-tolerated"],
+            ["schläfrig", "drowsy / sleepy / tired / lethargic"],
+            ["schwer / leicht", "severe / mild / serious / minor"],
+            ["kognitiv", "cognitive / related to thinking/memory"],
+            ["häufig / selten", "frequent / rare / common / unusual"],
+            ["emotional", "emotional / feeling / sensitive"],
+            ["flach / tief", "shallow / deep / low / high"],
+            ["psychisch", "psychological / mental / emotional"],
+            ["oberflächlich", "superficial / on surface / not deep"],
+            ["physisch", "physical / bodily / related to body"],
+            ["warm / kalt", "warm / cold / cool / hot"],
+            ["verbal / nonverbal", "verbal / non-verbal / spoken / body language"],
+            ["abhängig / unabhängig", "dependent / independent / needing help / self-sufficient"],
+            ["ärztlich", "medical / doctor-related / clinical"],
+            ["pflegerisch", "nursing / care-related / practical"],
+            ["praktisch / unpraktisch", "practical / impractical / useful / not useful"],
+            ["medikamentös", "medicinal / drug-related / medication-based"],
+            ["ordentlich / unordentlich", "tidy / untidy / organized / messy"],
+            ["operativ", "surgical / operative / procedure-based"],
+            ["sympathisch / unsympathisch", "pleasant / unpleasant / likable / not likable"],
+            ["konservativ", "conservative / non-surgical / traditional"],
+            ["billig / teuer", "cheap / expensive / low cost / high cost"],
+            ["intravenös", "intravenous / into vein / IV"],
+            ["sauber / dreckig", "clean / dirty / hygienic / unhygienic"],
+            ["oral", "oral / by mouth / taken orally"],
+            ["empfindlich / unempfindlich", "sensitive / insensitive / easily affected / not affected"]
+        ];
+
+        const b2_sentences = [
+            ["Ich würde Ihnen empfehlen, viel zu trinken und sich auszuruhen.", "I would recommend you drink plenty and rest."],
+            ["Der Patient wird täglich untersucht und alle Befunde werden dokumentiert.", "The patient is examined daily and all findings are documented."],
+            ["Wir müssen besonders auf mögliche Nebenwirkungen der Medikamente achten.", "We must pay special attention to possible side effects of the medication."],
+            ["Die Wunde wurde gründlich desinfiziert und steril verbunden.", "The wound was thoroughly disinfected and dressed sterilely."],
+            ["Bitte begleiten Sie den Patienten sicher zum Untersuchungsraum.", "Please accompany the patient safely to the examination room."],
+            ["Der allgemeine Zustand des Patienten hat sich in den letzten Tagen deutlich verbessert.", "The patient's general condition has improved significantly in recent days."],
+            ["Wir kümmern uns um alle pflegerischen Maßnahmen nach dem aktuellen Pflegeplan.", "We take care of all nursing measures according to the current care plan."],
+            ["Es ist sehr wichtig, dass Sie sich genug ausruhen und Belastungen vermeiden.", "It is very important that you rest enough and avoid strain."],
+            ["Wir müssen den Patienten regelmäßig mobilisieren, um Belastungen zu vermeiden.", "We must mobilize the patient regularly to avoid complications."],
+            ["Bitte informieren Sie mich sofort, wenn sich der Zustand verschlechtert.", "Please inform me immediately if the condition worsens."]
+        ];
+
+        const all_levels = [
+            ["Level 1: Verbs", level1_verbs],
+            ["Level 2: Nouns", level2_nouns],
+            ["Level 3: Verbs + Prepositions", level3_verbs_prep],
+            ["Level 4: Adjectives", level4_adjectives]
+        ];
+
+        const all_words = [...level1_verbs, ...level2_nouns, ...level3_verbs_prep, ...level4_adjectives];
+
+        // App State
+        const appScores = {
+            "Vokabel Quiz": 0,
+            "Satzbau": 0,
+            "Fehlendes Wort": 0,
+            "Übersetzung": 0,
+            "Wort Scramble": 0
+        };
+        let currentGame = null;
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let timer = null;
+        let timeLimit = 15;
+
+        // ==================================================
+        // 🛠️ HELPER FUNCTIONS
+        // ==================================================
+        function showMainMenu() {
+            hideAllScreens();
+            document.getElementById('main-menu').classList.remove('hidden');
+        }
+
+        function backToMenu() {
+            if (timer) clearInterval(timer);
+            showMainMenu();
+        }
+
+        function hideAllScreens() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('main-menu').classList.add('hidden');
+            document.getElementById('game-container').classList.add('hidden');
+            document.getElementById('learning-container').classList.add('hidden');
+            document.getElementById('dictionary-container').classList.add('hidden');
+            document.getElementById('progress-container').classList.add('hidden');
+            document.getElementById('exit-screen').classList.add('hidden');
+        }
+
+        function shuffleArray(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function startTimer(seconds) {
+            timeLimit = seconds;
+            document.getElementById('timer-display').classList.remove('hidden');
+            document.getElementById('time-left').textContent = timeLimit;
+            
+            if (timer) clearInterval(timer);
+            
+            timer = setInterval(() => {
+                timeLimit--;
+                document.getElementById('time-left').textContent = timeLimit;
+                
+                if (timeLimit <= 0) {
+                    clearInterval(timer);
+                    document.getElementById('game-feedback').innerHTML = '<div class="text-warning">⏰ Zeit abgelaufen!</div>';
+                    document.getElementById('next-btn').classList.remove('hidden');
+                }
+            }, 1000);
+        }
+
+        // ==================================================
+        // 🎮 GAME MODES
+        // ==================================================
+        function startGame(gameId) {
+            hideAllScreens();
+            document.getElementById('game-container').classList.remove('hidden');
+            currentGame = gameId;
+            currentIndex = 0;
+            score = 0;
+            document.getElementById('game-feedback').innerHTML = '';
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('game-options').innerHTML = '';
+            document.getElementById('game-input-area').innerHTML = '';
+
+            switch(gameId) {
+                case 1:
+                    document.getElementById('game-title').textContent = 'VOKABEL QUIZ';
+                    currentQuestions = shuffleArray(all_words).slice(0, 20);
+                    showVocabQuizQuestion();
+                    break;
+                case 2:
+                    document.getElementById('game-title').textContent = 'SATZBAU SPIEL';
+                    currentQuestions = shuffleArray(b2_sentences).slice(0, 10);
+                    showSentenceBuilderQuestion();
+                    break;
+                case 3:
+                    document.getElementById('game-title').textContent = 'FEHLENDES WORT SPIEL';
+                    currentQuestions = shuffleArray([...level1_verbs, ...level2_nouns, ...level4_adjectives]).slice(0, 15);
+                    showMissingWordQuestion();
+                    break;
+                case 4:
+                    document.getElementById('game-title').textContent = 'ÜBERSETZUNGSRENNEN';
+                    currentQuestions = shuffleArray(all_words).slice(0, 25);
+                    showTranslationRaceQuestion();
+                    break;
+                case 5:
+                    document.getElementById('game-title').textContent = 'WORT ZERWÜRFELUNG';
+                    currentQuestions = shuffleArray([...level1_verbs, ...level2_nouns, ...level4_adjectives]).slice(0, 12);
+                    showScrambleQuestion();
+                    break;
+            }
+        }
+
+        function showVocabQuizQuestion() {
+            const [german, correctEng] = currentQuestions[currentIndex];
+            document.getElementById('game-question').innerHTML = `❓ Was bedeutet: <strong>${german}</strong> ?`;
+            
+            // Generate options
+            const options = [correctEng];
+            while (options.length < 4) {
+                const [_, wrongEng] = all_words[Math.floor(Math.random() * all_words.length)];
+                if (!options.includes(wrongEng)) options.push(wrongEng);
+            }
+            const shuffledOpts = shuffleArray(options);
+            
+            document.getElementById('game-options').innerHTML = shuffledOpts.map((opt, i) => `
+                <button onclick="checkAnswer(${i}, '${opt.replace(/'/g, "\\'")}', '${correctEng.replace(/'/g, "\\'")}')" 
+                        class="w-full p-3 border rounded-lg hover:border-primary transition-all text-left">
+                    ${i+1}. ${opt}
+                </button>
+            `).join('');
+            
+            startTimer(15);
+        }
+
+        function showSentenceBuilderQuestion() {
+            const [correctDe, correctEn] = currentQuestions[currentIndex];
+            const words = correctDe.split(' ');
+            const shuffledWords = shuffleArray(words);
+            
+            document.getElementById('game-question').innerHTML = `
+                📝 Bauen Sie den korrekten Satz:<br>
+                <div class="flex flex-wrap gap-2 my-3">
+                    ${shuffledWords.map(w => `<span class="bg-gray-100 px-2 py-1 rounded">${w}</span>`).join('')}
+                </div>
+                <small class="text-gray-600">Bedeutung: ${correctEn}</small>
+            `;
+            
+            document.getElementById('game-input-area').innerHTML = `
+                <input type="text" id="sentence-input" placeholder="Geben Sie den Satz ein..." 
+                       class="w-full p-3 border rounded-lg">
+                <button onclick="checkSentence('${correctDe.replace(/'/g, "\\'")}')" 
+                        class="mt-2 bg-primary text-white px-4 py-2 rounded-lg">Prüfen</button>
+            `;
+            
+            startTimer(20);
+        }
+
+        function showMissingWordQuestion() {
+            const [german, meaning] = currentQuestions[currentIndex];
+            const visible = german.slice(0, Math.floor(german.length/2)) + '_'.repeat(german.length - Math.floor(german.length/2));
+            
+            document.getElementById('game-question').innerHTML = `
+                🔤 Ergänzen Sie das Wort: <strong>${visible}</strong><br>
+                <small class="text-gray-600">Bedeutung: ${meaning}</small>
+            `;
+            
+            document.getElementById('game-input-area').innerHTML = `
+                <input type="text" id="word-input" placeholder="Ihre Antwort..." 
+                       class="w-full p-3 border rounded-lg">
+                <button onclick="checkWord('${german.replace(/'/g, "\\'")}')" 
+                        class="mt-2 bg-primary text-white px-4 py-2 rounded-lg">Prüfen</button>
+            `;
+            
+            startTimer(12);
+        }
+
+        function showTranslationRaceQuestion() {
+            const [german, eng] = currentQuestions[currentIndex];
+            const isGermanToEng = Math.random() > 0.5;
+            
+            if (isGermanToEng) {
+                document.getElementById('game-question').innerHTML = `🇩🇪 Deutsch: <strong>${german}</strong>`;
+                document.getElementById('game-input-area').innerHTML = `
+                    <input type="text" id="trans-input" placeholder="🇬🇧 Englisch..." 
+                           class="w-full p-3 border rounded-lg">
+                    <button onclick="checkTranslation('${eng.replace(/'/g, "\\'")}')" 
+                            class="mt-2 bg-primary text-white px-4 py-2 rounded-lg">Prüfen</button>
+                `;
+            } else {
+                document.getElementById('game-question').innerHTML = `🇬🇧 Englisch: <strong>${eng}</strong>`;
+                document.getElementById('game-input-area').innerHTML = `
+                    <input type="text" id="trans-input" placeholder="🇩🇪 Deutsch..." 
+                           class="w-full p-3 border rounded-lg">
+                    <button onclick="checkTranslation('${german.replace(/'/g, "\\'")}')" 
+                            class="mt-2 bg-primary text-white px-4 py-2 rounded-lg">Prüfen</button>
+                `;
+            }
+            
+            startTimer(10);
+        }
+
+        function showScrambleQuestion() {
+            const [german, meaning] = currentQuestions[currentIndex];
+            const scrambled = shuffleArray(german.split('')).join('');
+            
+            document.getElementById('game-question').innerHTML = `
+                🔄 Entwirren Sie das Wort: <strong>${scrambled}</strong><br>
+                <small class="text-gray-600">Bedeutung: ${meaning}</small>
+            `;
+            
+            document.getElementById('game-input-area').innerHTML = `
+                <input type="text" id="scramble-input" placeholder="Ihre Lösung..." 
+                       class="w-full p-3 border rounded-lg">
+                <button onclick="checkScramble('${german.replace(/'/g, "\\'")}')" 
+                        class="mt-2 bg-primary text-white px-4 py-2 rounded-lg">Prüfen</button>
+            `;
+            
+            startTimer(15);
+        }
+
+        function checkAnswer(selectedIdx, selected, correct) {
+            clearInterval(timer);
+            document.getElementById('game-options').innerHTML = '';
+            
+            if (selected === correct) {
+                score++;
+                document.getElementById('game-feedback').innerHTML = '<div class="text-success">✅ RICHTIG! +1 Punkt</div>';
+            } else {
+                document.getElementById('game-feedback').innerHTML = `<div class="text-danger">❌ FALSCH! Richtig war: ${correct}</div>`;
+            }
+            
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function checkSentence(correct) {
+            clearInterval(timer);
+            const userVal = document.getElementById('sentence-input').value.trim().toLowerCase();
+            
+            if (userVal === correct.toLowerCase()) {
+                score++;
+                document.getElementById('game-feedback').innerHTML = '<div class="text-success">✅ PERFEKT!</div>';
+            } else {
+                document.getElementById('game-feedback').innerHTML = `<div class="text-danger">❌ Falsch! Korrekt: ${correct}</div>`;
+            }
+            
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function checkWord(correct) {
+            clearInterval(timer);
+            const userVal = document.getElementById('word-input').value.trim().toLowerCase();
+            
+            if (userVal === correct.toLowerCase()) {
+                score++;
+                document.getElementById('game-feedback').innerHTML = '<div class="text-success">✅ R
